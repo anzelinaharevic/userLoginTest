@@ -1,16 +1,35 @@
 package ie.atu.userloginah;
 
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @RestController
-@RequestMapping
+@RequestMapping("/userLoginService")
+
 public class userLoginController {
-    @GetMapping("/details")
-    public String details(@RequestParam String username, @RequestParam String password) {
-        return "Username: " + username + " Password: " + password;
+    List<userLogin> userLogins = new ArrayList<>();
+    @GetMapping("/Login")
+    public userLogin Login(@RequestParam String username, @RequestParam String password) {
+        for(userLogin user:userLogins){
+            if(username.equals(user.getUsername()) && password.equals(user.getPassword())){
+                return new userLogin("username","Successful Login");
+            }
         }
+        return new userLogin("username","Failed Login");
+    }
 
     @PostMapping("/RegisterUser")
+    public userLogin RegisterUser(@RequestBody userLogin userDetails) {
+        userLogins.add(userDetails);
+        return userDetails;
+    }
 
+    @GetMapping ("/getUserDetails")
+    public List<userLogin> getUserDetails() {
+        return userLogins;
+    }
 
 }
