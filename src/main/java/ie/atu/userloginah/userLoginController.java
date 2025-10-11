@@ -1,6 +1,7 @@
 package ie.atu.userloginah;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ import java.util.List;
 public class userLoginController {
     List<userLogin> userLogins = new ArrayList<>();
     @GetMapping("/Login")
-    public userLogin Login(@RequestParam String username, @RequestParam String password) {
+    public userLogin Login(@Valid @RequestParam String username,@RequestParam String password) {
         for(userLogin user:userLogins){
             if(username.equals(user.getUsername()) && password.equals(user.getPassword())){
                 return new userLogin("username","Successful Login");
@@ -22,7 +23,7 @@ public class userLoginController {
     }
 
     @PostMapping("/RegisterUser")
-    public userLogin RegisterUser(@RequestBody userLogin userDetails) {
+    public userLogin RegisterUser(@Valid @RequestBody userLogin userDetails) {
         userLogins.add(userDetails);
         return userDetails;
     }
